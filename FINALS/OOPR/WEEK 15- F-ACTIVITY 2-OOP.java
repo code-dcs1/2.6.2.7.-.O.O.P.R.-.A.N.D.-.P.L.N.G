@@ -5,31 +5,62 @@ public class Main {
     static int readNumber(Scanner input, String message, int min, int max) {
         while (true) {
             System.out.print(message);
-            String text = input.nextLine().trim();
             try {
-                int value = Integer.parseInt(text);
-                if (value < min || value > max) {
-                    System.out.println("Invalid input. Enter a number from " + min + " to " + max + ".");
-                } else {
-                    return value;
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Invalid input. Please enter a whole number.");
-            }
+                int value = Integer.parseInt(input.nextLine().trim());
+                if (value >= min && value <= max) return value;
+            } catch (NumberFormatException ignored) { }
+            
+            System.out.println("Invalid input. Enter a number from " + min + " to " + max + ".");
         }
     }
 
     public static void main(String[] args) {
-        AnimalDemo.main(args);
-        ShapeDemo.main(args);
-        EmployeeDemo.main(args);
-        DeliveryDemo.main(args);
-        StudentDemo.main(args);
-        RentalDemo.main(args);
-        BankDemo.main(args);
-        LibraryDemo.main(args);
-        CheckoutDemo.main(args);
-        UtilityBillingDemo.main(args);
+        Scanner input = new Scanner(System.in);
+        int choice = -1;
+
+        while (choice != 0) {
+            System.out.println("---- | WEEK 15 - F-ACTIVITY 2 - OOP | ----");
+            System.out.println("[1] Animal Sound Simulator");
+            System.out.println("[2] Area Calculator");
+            System.out.println("[3] Employee Pay Calculator");
+            System.out.println("[4] Delivery Fee Calculator");
+            System.out.println("[5] Student Grade Calculator");
+            System.out.println("[6] Vehicle Rental Billing System");
+            System.out.println("[7] Bank Account Withdrawal Simulator");
+            System.out.println("[8] Library Late Fee System");
+            System.out.println("[9] Online Store Checkout System");
+            System.out.println("[10] Campus Utility Billing System");
+            System.out.println("[0] Exit");
+
+            choice = readNumber(input, "Choice: ", 0, 10);
+
+            System.out.println();
+
+            if (choice == 1) {
+                AnimalDemo.main(args);
+            } else if (choice == 2) {
+                ShapeDemo.main(args);
+            } else if (choice == 3) {
+                EmployeeDemo.main(args);
+            } else if (choice == 4) {
+                DeliveryDemo.main(args);
+            } else if (choice == 5) {
+                StudentDemo.main(args);
+            } else if (choice == 6) {
+                RentalDemo.main(args);
+            } else if (choice == 7) {
+                BankDemo.main(args);
+            } else if (choice == 8) {
+                LibraryDemo.main(args);
+            } else if (choice == 9) {
+                CheckoutDemo.main(args);
+            } else if (choice == 10) {
+                UtilityBillingDemo.main(args);
+            } else {
+                System.out.println("Thank you for using the program");
+            }
+            System.out.println();
+        }
     }
 }
 
