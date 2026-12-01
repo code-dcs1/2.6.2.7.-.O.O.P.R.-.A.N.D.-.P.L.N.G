@@ -121,29 +121,22 @@ class Lab03 {
 class Lab04 {
     public static void run(Scanner sc) {
         System.out.println("\nProgram 4: Classroom Seat Booking");
-        int[][] seats = new int[4][5]; // 0 = available, 1 = booked
+        int[][] seats = new int[4][5];
 
         while (true) {
             System.out.println("1 Book 2 Cancel 3 Display 0 Exit");
             int choice = Input.readInt(sc, "Choice: ", 0, 3);
             if (choice == 0) break;
 
-            if (choice == 1 || choice == 2) {
+            if (choice < 3) {
                 int row = Input.readInt(sc, "Row: ", 1, 4) - 1;
                 int col = Input.readInt(sc, "Column: ", 1, 5) - 1;
+                int target = (choice == 1) ? 1 : 0;
 
-                if (choice == 1) {
-                    if (seats[row][col] == 1) {
-                        System.out.println("Seat is already booked.");
-                    } else {
-                        seats[row][col] = 1;
-                    }
+                if (seats[row][col] == target) {
+                    System.out.println(target == 1 ? "Seat is already booked." : "Seat is already empty.");
                 } else {
-                    if (seats[row][col] == 0) {
-                        System.out.println("Seat is already empty.");
-                    } else {
-                        seats[row][col] = 0;
-                    }
+                    seats[row][col] = target;
                 }
             }
             display(seats);
@@ -151,14 +144,11 @@ class Lab04 {
     }
 
     static void display(int[][] seats) {
-        int available = 0;
-        for (int r = 0; r < seats.length; r++) {
-            for (int c = 0; c < seats[r].length; c++) {
-                System.out.print(seats[r][c]);
-                if (seats[r][c] == 0) available++;
-            }
+        for (int[] row : seats) {
+            for (int seat : row) System.out.print(seat);
             System.out.println();
         }
+        long available = Arrays.stream(seats).flatMapToInt(Arrays::stream).filter(s -> s == 0).count();
         System.out.println("Available: " + available);
     }
 }
