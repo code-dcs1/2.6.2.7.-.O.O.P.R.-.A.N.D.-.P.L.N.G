@@ -1,21 +1,65 @@
 import java.util.*;
 
 public class Main {
+    static int readNumber(Scanner input, String message, int min, int max) {
+        while (true) {
+            System.out.print(message);
+            try {
+                int value = Integer.parseInt(input.nextLine().trim());
+                if (value >= min && value <= max) return value;
+            } catch (NumberFormatException ignored) { }
+            
+            System.out.println("Invalid input. Enter a number from " + min + " to " + max + ".");
+        }
+    }
+
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+        Scanner input = new Scanner(System.in);
+        int choice = -1;
 
-        Lab01.run(sc);
-        Lab02.run(sc);
-        Lab03.run(sc);
-        Lab04.run(sc);
-        Lab05.run(sc);
-        Lab06.run(sc);
-        Lab07.run(sc);
-        Lab08.run(sc);
-        Lab09.run(sc);
-        Lab10.run(sc);
+        while (choice != 0) {
+            System.out.println("---- | WEEK 14 - F-ACTIVITY 1 - OOP | ----");
+            System.out.println("[1] Exam Score Statistics");
+            System.out.println("[2] Store Stock Reorder Report");
+            System.out.println("[3] Branch Sales Matrix");
+            System.out.println("[4] Classroom Seat Booking");
+            System.out.println("[5] Temperature Monitoring");
+            System.out.println("[6] Shopping Cart and Checkout");
+            System.out.println("[7] Warehouse Stock Transfers");
+            System.out.println("[8] Student Performance Analyzer");
+            System.out.println("[9] Consecutive Theater Reservations");
+            System.out.println("[10] Weekly Inventory and Lost Sales");
+            System.out.println("[0] Exit");
 
-        System.out.println("\nAll programs completed.");
+            choice = readNumber(input, "Choice: ", 0, 10);
+
+            System.out.println();
+
+            if (choice == 1) {
+                Lab01.main(args);
+            } else if (choice == 2) {
+                Lab02.main(args);
+            } else if (choice == 3) {
+                Lab03.main(args);
+            } else if (choice == 4) {
+                Lab04.main(args);
+            } else if (choice == 5) {
+                Lab05.main(args);
+            } else if (choice == 6) {
+                Lab06.main(args);
+            } else if (choice == 7) {
+                Lab07.main(args);
+            } else if (choice == 8) {
+                Lab08.main(args);
+            } else if (choice == 9) {
+                Lab09.main(args);
+            } else if (choice == 10) {
+                Lab10.main(args);
+            } else {
+                System.out.println("Thank you for using the program");
+            }
+            System.out.println();
+        }
     }
 }
 
