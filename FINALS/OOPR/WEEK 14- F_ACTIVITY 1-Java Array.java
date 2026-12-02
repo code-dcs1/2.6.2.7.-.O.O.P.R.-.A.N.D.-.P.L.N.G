@@ -36,25 +36,25 @@ public class Main {
             System.out.println();
 
             if (choice == 1) {
-                Lab01.main(args);
+                Lab01.run(input);
             } else if (choice == 2) {
-                Lab02.main(args);
+                Lab02.run(input);
             } else if (choice == 3) {
-                Lab03.main(args);
+                Lab03.run(input);
             } else if (choice == 4) {
-                Lab04.main(args);
+                Lab04.run(input);
             } else if (choice == 5) {
-                Lab05.main(args);
+                Lab05.run(input);
             } else if (choice == 6) {
-                Lab06.main(args);
+                Lab06.run(input);
             } else if (choice == 7) {
-                Lab07.main(args);
+                Lab07.run(input);
             } else if (choice == 8) {
-                Lab08.main(args);
+                Lab08.run(input);
             } else if (choice == 9) {
-                Lab09.main(args);
+                Lab09.run(input);
             } else if (choice == 10) {
-                Lab10.main(args);
+                Lab10.run(input);
             } else {
                 System.out.println("Thank you for using the program");
             }
